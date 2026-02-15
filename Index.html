@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل التصدير من تونس 🇹🇳</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            margin-bottom: 30px;
+            border-top: 4px solid #d4af37;
+        }
+        h1 { 
+            color: #1a1a2e; 
+            font-size: 2.5em; 
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .subtitle { color: #495057; font-size: 1.2em; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-left: 4px solid #d4af37;
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 50px rgba(212,175,55,0.3);
+            border-left: 4px solid #b8960d;
+        }
+        .card-icon { font-size: 3.5em; margin-bottom: 20px; }
+        .card h2 { color: #1a1a2e; margin-bottom: 15px; font-size: 1.5em; font-weight: 600; }
+        .card p { color: #495057; line-height: 1.7; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 30px auto;
+            border-radius: 20px;
+            padding: 45px;
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2.5em;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+        }
+        .close:hover { color: #e74c3c; transform: rotate(90deg); }
+        .modal-content h2 {
+            color: #1a1a2e;
+            margin-bottom: 25px;
+            font-size: 2em;
+            border-bottom: 3px solid #d4af37;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+        .modal-content h3 {
+            color: #1a1a2e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-right: 5px solid #d4af37;
+            padding-right: 15px;
+            font-weight: 600;
+        }
+        .modal-content h4 { color: #495057; margin: 20px 0 10px; font-size: 1.2em; }
+        .modal-content p, .modal-content li {
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        .modal-content ul { margin-right: 25px; margin-bottom: 20px; }
+        .info-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-right: 5px solid #d4af37;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #d4af37 0%, #b8960d 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            display: inline-block;
+            font-weight: bold;
+            margin: 8px 5px;
+            box-shadow: 0 2px 10px rgba(212,175,55,0.3);
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .success-box {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 3px solid #155724;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(21,87,36,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; margin: 25px 0; }
+        th, td { padding: 15px; text-align: right; border-bottom: 1px solid #ddd; }
+        th { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #d4af37; font-size: 1.05em; font-weight: 600; }
+        tr:hover { background: #f8f9fa; }
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2em; }
+            .modal-content { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇹🇳 دليل التصدير من تونس</h1>
+            <p class="subtitle">اشتري منتج جاهز من تونس وصدّره للعالم - حقق أرباح عالية في أشهر قليلة!</p>
+        </header>
+
+```
+    <div class="grid">
+        <div class="card" onclick="openModal('m1')">
+            <div class="card-icon">🏢</div>
+            <h2>تأسيس الشركة</h2>
+            <p>تسجيل شركتك في أسبوع - 600-1,100 دينار فقط</p>
+        </div>
+
+        <div class="card" onclick="openModal('m2')">
+            <div class="card-icon">🫒</div>
+            <h2>المنتجات التونسية</h2>
+            <p>زيت، تمور، حريسة - الأسعار والأسواق</p>
+        </div>
+
+        <div class="card" onclick="openModal('m3')">
+            <div class="card-icon">📦</div>
+            <h2>التعبئة والتغليف</h2>
+            <p>معامل التعبئة - 5,700 دينار لـ2000 قارورة</p>
+        </div>
+
+        <div class="card" onclick="openModal('m4')">
+            <div class="card-icon">🚢</div>
+            <h2>الشحن للخارج</h2>
+            <p>من مخزنك للمشتري - الشحن البحري FOB</p>
+        </div>
+
+        <div class="card" onclick="openModal('m5')">
+            <div class="card-icon">💰</div>
+            <h2>الدعم الحكومي</h2>
+            <p>استرجاع TVA 19% + دعم معارض 70%</p>
+        </div>
+
+        <div class="card" onclick="openModal('m6')">
+            <div class="card-icon">🤝</div>
+            <h2>إيجاد المشترين</h2>
+            <p>المعارض، LinkedIn، الموزعين</p>
+        </div>
+
+        <div class="card" onclick="openModal('m7')">
+            <div class="card-icon">📊</div>
+            <h2>مثال كامل: 1 طن زيت</h2>
+            <p>من الشراء للبيع - كل التفاصيل والأرباح</p>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="m1" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m1')">×</span>
+        <h2>🏢 تأسيس الشركة</h2>
+        
+        <h3>الشركة الفردية:</h3>
+        <div class="info-box">
+            <ul>
+                <li>مالك واحد (أنت فقط)</li>
+                <li>عنوان: منزلك كافي</li>
+                <li>رأس مال حر (غير ملزم)</li>
+            </ul>
+        </div>
+
+        <h3>الوثائق:</h3>
+        <ul>
+            <li>بطاقة تعريف + شهادة إقامة</li>
+            <li>إثبات عنوان (فاتورة كهرباء)</li>
+            <li>طلب خطي + صورة</li>
+        </ul>
+
+        <h3>التكاليف:</h3>
+        <table>
+            <tr><th>الخطوة</th><th>المدة</th><th>التكلفة</th></tr>
+            <tr><td>API</td><td>1-2 يوم</td><td>500-800 د</td></tr>
+            <tr><td>الجباية</td><td>3-5 أيام</td><td>مشمول</td></tr>
+            <tr><td>الديوانة</td><td>3-7 أيام</td><td>100-300 د</td></tr>
+            <tr style="background:#27ae60;color:white;"><td><strong>المجموع</strong></td><td><strong>1-2 أسبوع</strong></td><td><strong>600-1,100 د</strong></td></tr>
+        </table>
+    </div>
+</div>
+
+<div id="m2" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m2')">×</span>
+        <h2>🫒 المنتجات التونسية</h2>
+
+        <h3>1. زيت الزيتون 🥇</h3>
+        <div class="info-box">
+            <p><strong>الشراء:</strong> <span class="price-tag">8-12 د/لتر</span></p>
+            <p><strong>البيع:</strong> <span class="price-tag">15-25 $/لتر</span></p>
+            <p><strong>الربح:</strong> 300-500%</p>
+            <p><strong>الأسواق:</strong> الخليج، أوروبا، أمريكا</p>
+        </div>
+
+        <h3>2. التمور 🌴</h3>
+        <div class="info-box">
+            <p><strong>الشراء:</strong> <span class="price-tag">8-15 د/كغ</span></p>
+            <p><strong>البيع:</strong> <span class="price-tag">10-18 $/علبة 500غ</span></p>
+            <p><strong>الربح:</strong> 400-600%</p>
+            <p><strong>الأسواق:</strong> الخليج (رمضان)، أوروبا</p>
+        </div>
+
+        <h3>3. الحريسة 🌶️</h3>
+        <div class="info-box">
+            <p><strong>الشراء:</strong> <span class="price-tag">3-6 د/جرة</span></p>
+            <p><strong>البيع:</strong> <span class="price-tag">8-15 $/جرة</span></p>
+            <p><strong>الأسواق:</strong> فرنسا، بلجيكا، كندا، أمريكا</p>
+        </div>
+    </div>
+</div>
+
+<div id="m3" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m3')">×</span>
+        <h2>📦 التعبئة والتغليف</h2>
+
+        <h3>معمل التعبئة (الأفضل):</h3>
+        <div class="info-box">
+            <ul>
+                <li>تأخذ الزيت (براميل) للمعمل</li>
+                <li>يملؤون + يغلقون + يلصقون</li>
+                <li>تستلم 2000 قارورة جاهزة</li>
+                <li>المدة: يوم واحد (3-6 ساعات)</li>
+            </ul>
+        </div>
+
+        <h3>التكاليف (2000 قارورة):</h3>
+        <table>
+            <tr><th>البند</th><th>التكلفة</th></tr>
+            <tr><td>قوارير (2000 × 1.1)</td><td>2,200 د</td></tr>
+            <tr><td>أغطية (2000 × 0.15)</td><td>300 د</td></tr>
+            <tr><td>ملصقات</td><td>800 د</td></tr>
+            <tr><td>خدمة التعبئة</td><td>1,500 د</td></tr>
+            <tr><td>كراتين</td><td>600 د</td></tr>
+            <tr><td>نقل</td><td>300 د</td></tr>
+            <tr style="background:#27ae60;color:white;"><td><strong>المجموع</strong></td><td><strong>5,700 د</strong></td></tr>
+        </table>
+
+        <h3>أين تجدهم:</h3>
+        <ul>
+            <li>صفاقس (عاصمة الزيتون)</li>
+            <li>سوسة، تونس العاصمة</li>
+            <li>ابحث: "conditionnement huile Tunisie"</li>
+        </ul>
+    </div>
+</div>
+
+<div id="m4" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m4')">×</span>
+        <h2>🚢 الشحن والتصدير</h2>
+
+        <h3>الخطوات:</h3>
+        <ol>
+            <li><strong>النقل للميناء:</strong> شاحنة من مخزنك → ميناء رادس (1,000 د)</li>
+            <li><strong>الجمارك التونسية:</strong> 100-300 د (التصدير = 0 رسوم!)</li>
+            <li><strong>الشحن البحري:</strong> المشتري يدفع (FOB)</li>
+        </ol>
+
+        <h3>الشحن البحري:</h3>
+        <div class="info-box">
+            <p><strong>Container 20 قدم:</strong></p>
+            <ul>
+                <li>تونس → دبي: $800-1,200</li>
+                <li>تونس → جدة: $600-1,000</li>
+                <li>المدة: 7-20 يوم</li>
+            </ul>
+        </div>
+
+        <h3>FOB (الأفضل):</h3>
+        <div class="success-box">
+            <p><strong>المعنى:</strong> أنت توصل للميناء التونسي فقط</p>
+            <p><strong>المشتري يدفع:</strong> الشحن + جمارك الوجهة</p>
+            <p><strong>ميزة:</strong> تكاليف أقل، مسؤولية أقل</p>
+        </div>
+
+        <h3>Freight Forwarders:</h3>
+        <p>Schenker، Bolloré، SDV، Maersk</p>
+        <p><strong>يعملون كل شيء:</strong> جمع + نقل + جمارك + شحن (عمولة 5-10%)</p>
+
+        <h3>تكاليف الشحن (1 طن → دبي FOB):</h3>
+        <table>
+            <tr><th>البند</th><th>التكلفة</th></tr>
+            <tr><td>نقل → رادس</td><td>1,000 د</td></tr>
+            <tr><td>رسوم ميناء</td><td>200 د</td></tr>
+            <tr><td>جمارك</td><td>150 د</td></tr>
+            <tr><td>وثائق</td><td>200 د</td></tr>
+            <tr><td>Forwarder</td><td>500 د</td></tr>
+            <tr style="background:#27ae60;color:white;"><td><strong>المجموع</strong></td><td><strong>2,050 د</strong></td></tr>
+        </table>
+    </div>
+</div>
+
+<div id="m5" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m5')">×</span>
+        <h2>💰 الدعم الحكومي</h2>
+
+        <h3>1. استرجاع TVA (19%):</h3>
+        <div class="success-box">
+            <p><strong>مثال:</strong></p>
+            <p>اشتريت بـ10,000 د + TVA 1,900 = 11,900 د</p>
+            <p>بعد التصدير: تسترجع 1,900 د</p>
+            <p><strong>التكلفة الفعلية: 10,000 د فقط!</strong></p>
+        </div>
+
+        <h3>2. CEPEX:</h3>
+        <ul>
+            <li>دعم معارض دولية: <span class="price-tag">70%</span></li>
+            <li>دراسات أسواق مجانية</li>
+            <li>شهادات منشأ (50 د)</li>
+        </ul>
+
+        <h3>3. إعفاءات ضريبية:</h3>
+        <div class="success-box">
+            <strong>التصدير = 0% ضرائب!</strong>
+            <ul>
+                <li>إعفاء كامل على أرباح التصدير</li>
+                <li>استرجاع TVA</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div id="m6" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m6')">×</span>
+        <h2>🤝 إيجاد المشترين</h2>
+
+        <h3>1. المعارض الدولية (الأقوى):</h3>
+        <ul>
+            <li><strong>Gulfood (دبي)</strong> - فبراير</li>
+            <li><strong>SIAL (باريس)</strong> - أكتوبر</li>
+            <li><strong>Anuga (ألمانيا)</strong></li>
+        </ul>
+        <p>التكلفة: $5,000-15,000</p>
+        <p><strong>دعم CEPEX:</strong> <span class="price-tag">70%</span></p>
+
+        <h3>2. LinkedIn:</h3>
+        <p>ابحث: "olive oil importer UAE"</p>
+        <p>أرسل رسائل + كتالوج PDF</p>
+
+        <h3>3. منصات B2B:</h3>
+        <ul>
+            <li>Alibaba.com (سجل كـ Supplier)</li>
+            <li>TradeKey</li>
+            <li>Global Sources</li>
+        </ul>
+
+        <h3>ضمان الدفع:</h3>
+        <div class="info-box">
+            <p><strong>Letter of Credit (LC):</strong> البنك يضمن الدفع (الأفضل)</p>
+            <p><strong>دفع مقدم:</strong> 30-50% قبل الشحن</p>
+            <p><strong>تأمين:</strong> COTUNACE (تأمين على عدم الدفع)</p>
+        </div>
+    </div>
+</div>
+
+<div id="m7" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('m7')">×</span>
+        <h2>📊 مثال كامل: 1 طن زيت → دبي</h2>
+
+        <h3>التكاليف:</h3>
+        <table>
+            <tr><th>البند</th><th>التكلفة</th></tr>
+            <tr><td>شراء الزيت (1000 لتر × 10)</td><td>10,000 د</td></tr>
+            <tr><td>تعبئة (2000 قارورة)</td><td>5,700 د</td></tr>
+            <tr><td>شهادات</td><td>850 د</td></tr>
+            <tr><td>شحن FOB</td><td>2,050 د</td></tr>
+            <tr style="background:#e74c3c;color:white;"><td><strong>المجموع</strong></td><td><strong>18,600 د</strong></td></tr>
+            <tr style="background:#27ae60;color:white;"><td><strong>البيع (2000 × $15)</strong></td><td><strong>90,000 د</strong></td></tr>
+            <tr style="background:#667eea;color:white;font-size:1.2em;"><td><strong>الربح</strong></td><td><strong>71,400 د 🚀</strong></td></tr>
+        </table>
+
+        <div class="success-box">
+            <p><strong>ROI:</strong> 384%</p>
+            <p><strong>المدة:</strong> 3-4 أشهر</p>
+            <p><strong>+ استرجاع TVA:</strong> 1,900 د إضافية</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openModal(id) {
+        document.getElementById(id).style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+        document.getElementById(id).style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    window.onclick = function(event) {
+        if (event.target.className === 'modal') {
+            event.target.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    }
+</script>
+```
+
+</body>
+</html>
